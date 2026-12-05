@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(232, 161, 94, 0.14), var(--surface-hover));
+  background: linear-gradient(135deg, var(--accent-tint), var(--surface-hover));
   color: var(--accent);
   opacity: 0.6;
 }

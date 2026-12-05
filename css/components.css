@@ -1,92 +1,112 @@
-/* Reusable UI components shared across pages: buttons, badges, panels,
-   feature grid, section headings, link arrows. */
+/* ==========================================================================
+   components.css — buttons, panels, cards and link rows shared across the
+   ordinary pages. tavela.se's design (from 2026-12-05). The section
+   components of the band pages (hero, offer rows, quotes …) are in
+   bands.css.
 
-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  width: 100%;
-  padding: 0 2rem;
-  flex: 1;
-}
+   Two button vocabularies live here on purpose: .btn / .btn--primary /
+   .btn--ghost came with the /skola/ pages from tavela.se, and the older
+   .btn-primary / .btn-outline / .btn-outline-accent are still in the markup
+   of the other pages. They look the same.
+   ========================================================================== */
 
-main > section { margin: 5rem 0; }
-
-.section-heading { max-width: 60ch; margin-bottom: 1.6rem; }
-
+.section-heading { max-width: 60ch; margin-bottom: var(--space-3); }
 .section-heading h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: var(--step-xl);
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
-
-.section-heading p {
-  margin-top: 0.5rem;
-  color: var(--text-muted);
-  font-size: 1rem;
-}
+.section-heading p { margin-top: var(--space-1); color: var(--ink-2); font-size: var(--step-m); }
 
 /* ---------- buttons ---------- */
 
+.btn,
 .btn-primary,
 .btn-outline,
 .btn-outline-accent {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-pill);
-  padding: 0.75rem 1.4rem;
-  font-size: 0.92rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--step-s);
   font-weight: 600;
-  transition: transform 0.15s ease, border-color 0.2s, background 0.2s, opacity 0.2s;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
-.btn-primary {
-  background: var(--accent-grad);
-  color: #14100A;
-}
-.btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-1px); opacity: 0.92; }
+.btn--sm { min-height: 40px; padding: 0.5rem 1.1rem; }
 
-.btn-outline {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.btn-outline:hover, .btn-outline:focus-visible { border-color: var(--border-strong); background: var(--surface-hover); }
+.btn--primary,
+.btn-primary { background: var(--primary); color: var(--ink-inverse); }
+.btn--primary:hover,
+.btn-primary:hover { background: var(--primary-strong); color: var(--ink-inverse); }
 
-.btn-outline-accent {
-  border: 1px solid rgba(232, 161, 94, 0.4);
-  color: var(--accent);
-}
-.btn-outline-accent:hover, .btn-outline-accent:focus-visible { border-color: var(--accent); background: rgba(232, 161, 94, 0.08); }
+.btn--ghost,
+.btn-outline,
+.btn-outline-accent { background: transparent; border-color: currentColor; color: var(--ink); }
+.btn--ghost:hover,
+.btn-outline:hover,
+.btn-outline-accent:hover { background: var(--ink); border-color: var(--ink); color: var(--ink-inverse); }
 
+/* On a dark or green band the pair inverts. */
+:is(.band--dark, .band--primary) :is(.btn--primary, .btn-primary) { background: var(--ink-inverse); color: var(--primary); }
+:is(.band--dark, .band--primary) :is(.btn--primary, .btn-primary):hover { background: var(--surface); color: var(--primary-strong); }
+:is(.band--dark, .band--primary) :is(.btn--ghost, .btn-outline) { color: var(--ink-inverse); }
+:is(.band--dark, .band--primary) :is(.btn--ghost, .btn-outline):hover { background: var(--ink-inverse); border-color: var(--ink-inverse); color: var(--primary); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* A plain arrow link. Navigation is text, not a button. */
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  transition: color 0.2s;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
 }
-.link-arrow::after { content: '→'; font-size: 0.85rem; transition: transform 0.2s; }
-.link-arrow:hover, .link-arrow:focus-visible { color: var(--accent); }
-.link-arrow:hover::after, .link-arrow:focus-visible::after { transform: translateX(2px); }
+.link-arrow::after { content: '→'; transition: transform 0.2s; }
+.link-arrow:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.link-arrow:hover::after { transform: translateX(2px); }
+
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
 
 /* ---------- badge / pill ---------- */
 
 .badge {
   display: inline-block;
-  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 0.45rem 1rem;
-  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  font-size: var(--step-xs);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-tint);
 }
 
-/* ---------- panels (generic) ---------- */
+/* ---------- panels ---------- */
 
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -94,58 +114,44 @@ main > section { margin: 5rem 0; }
 /* ---------- icon badge ---------- */
 
 .icon-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(232, 161, 94, 0.12);
-  color: var(--accent);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--space-3);
 }
-.icon-badge svg { width: 20px; height: 20px; }
+.icon-badge svg { width: 22px; height: 22px; }
 
-/* ---------- feature grid ---------- */
+/* ---------- feature grid (cards that are links) ---------- */
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
 }
 
 .feature-card {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  padding: 1.8rem;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s ease;
+  padding: var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.feature-card:hover, .feature-card:focus-visible {
-  border-color: var(--border-strong);
-  background: var(--surface-hover);
-  transform: translateY(-2px);
-}
+.feature-card:hover { border-color: var(--primary); box-shadow: var(--shadow); color: var(--ink); }
 
 .feature-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+  font-size: var(--step-l);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
 }
-
-.feature-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.feature-card .link-arrow {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-@media (max-width: 860px) {
-  .feature-grid { grid-template-columns: 1fr; }
-}
+.feature-card p { color: var(--ink-2); line-height: 1.55; margin: 0; }
+.feature-card .link-arrow { margin-top: auto; padding-top: var(--space-3); }
+.feature-card:hover .link-arrow { text-decoration: underline; text-underline-offset: 0.2em; }
