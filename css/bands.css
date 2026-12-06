@@ -385,3 +385,19 @@
 .talk-cards .feature-card:hover .btn { background: var(--primary-strong); }
 
 .talk-contact { margin-top: var(--space-5); color: var(--ink-2); font-size: var(--step-m); }
+
+/* ---- /skola/ contact: QR code and click tile, as on the one-pager ------- */
+.mail-codes { margin-top: 1.5rem; }
+.mail-codes__link { display: inline-flex; gap: 12px; text-decoration: none; }
+.mail-codes__link[hidden] { display: none; }
+.mail-codes__tile {
+  display: block;
+  width: 96px;
+  padding: 8px;
+  background: var(--surface, #fff);
+  border-radius: var(--radius-sm);
+  transition: transform .15s ease;
+}
+.mail-codes__link:hover .mail-codes__tile { transform: translateY(-2px); }
+.mail-codes__tile img { display: block; width: 100%; height: auto; }
+.mail-codes__caption { margin-top: 8px; font-size: var(--step--1, .875rem); color: color-mix(in srgb, var(--ink-inverse) 85%, var(--primary)); }
